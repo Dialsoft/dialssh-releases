@@ -1,0 +1,109 @@
+DIALSSH  SSH Server for The Major BBS v10              Install Guide  v0.9.1
+==========================================================================
+
+Encrypted connections for your BBS.  Callers use any SSH program, and
+WinSCP or FileZilla users reach the File Libraries over SFTP.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10) with its TCP/IP (GALTCPIP)
+  and File Libraries (GALFIL).
+- Nothing else: no certificate, no Let's Encrypt, no domain name, no
+  runtimes.  SSH works with keys the BBS makes by itself at the first start.
+- To ask for DIAL2FA codes at the SSH sign-in: DIAL2FA 1.0.1 or later.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALSSH-v0.9.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.
+4. Start the BBS.  It takes SSH calls right away.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Upgrading?  Copy C:\BBSV10\DIALSSH.MSG to C:\BBSV10\DIALSSH\OLD.MSG and
+   delete C:\BBSV10\DIALSSH.MCV.
+3. Unzip DIALSSH-v0.9.1.zip into C:\BBSV10, keeping the folders.
+4. Upgrading and want to keep your CNF edits?  In C:\BBSV10 run:
+     DIALSSH\DIALMRG DIALSSH\OLD.MSG DIALSSH.MSG DIALSSH.MSG
+5. Start the BBS.
+
+CHECK THAT IT RUNS
+The Audit Trail shows SSH SERVER ON with the port.  On another computer:
+     ssh bbs@your.bbs.address
+"port 22 is used by another program" means that Windows has an SSH server
+of its own running ("OpenSSH SSH Server" in Services).  Stop it, or choose
+another port on the settings page.
+
+LET CALLERS IN
+Windows Firewall: allow C:\BBSV10\WGSERVER.EXE, or TCP port 22, inbound.
+Router: forward TCP port 22 to the BBS PC, as you did for Telnet's port 23.
+
+ADD THE PAGE TO THE MENU TREE (recommended)
+Add a module page for "DIALSSH SSH Server", for example in your Account
+menu.  Callers store their public keys there and see how to connect.
+Sysops get the settings, callers, keys, lockouts and events.  SSH works
+without the page.
+
+SET IT UP
+Open the page as Sysop and press S.  Three pages; the standard settings
+are good to start with.  Worth a look: "BBS address" on page 3, which the
+"How to connect" page shows.
+
+HOW CALLERS CONNECT
+- Terminal: SSH, your address, port 22, User-ID and password.  A new
+  caller signs in as "new", without a password.  The name "bbs" comes to
+  the ordinary logon screen.
+- Files: WinSCP or FileZilla, protocol SFTP, same address and password.
+- Users of DIAL2FA are asked for their code by the SSH program.
+
+FILE TRANSFERS: GOOD TO KNOW
+- The keys, limits, credits and approval rules of each Library apply.
+- File names are 8.3, as in the Libraries themselves (README.TXT).
+- A broken transfer starts over; files can't be resumed or appended to.
+- Libraries that don't allow renaming refuse it here too.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALSSH.DLL   the module
+    DIALSSH.MDF   module definition
+    DIALSSHA.MDF  loads the module without a menu page
+    DIALSSH.MSG   options and text (the BBS builds DIALSSH.MCV from it)
+In C:\BBSV10\DIALSSH (everything else):
+    DIALSSHL.DLL  the encryption library (libssh with OpenSSL)
+    DIALSSH.TXT   this guide          DIALSSH.RLN  release notes
+    LICENSES.TXT  licenses of the encryption library
+    BUILDLIB.TXT  how the encryption library was made
+    DIALMRG.EXE   keeps your text edits on an upgrade
+    DIALUNIN.EXE  uninstaller (installer version only)
+Created by the module:
+    HOST_ED.KEY, HOST_EC.KEY, HOST_RSA.KEY   the BBS's own keys
+    DIALSSHK.DAT  the callers' public keys
+    DIALSSH.CFG   settings             DIALSSH.LOG  event log
+    DIALSSH.ALG   lists for "Encryption: CUSTOM"
+
+BACK UP THE HOST KEYS
+Keep a copy of the three HOST_ files in a safe place and show them to
+nobody.  With new keys every caller's program warns that the BBS has
+changed.
+
+STANDARDS
+SSH-2: RFC 4250 to 4254, 4256 (questions such as the DIAL2FA code), 4344
+(counter mode), 5656 (elliptic curves), 6668 (SHA-2), 8268 and 8332
+(stronger Diffie-Hellman and RSA), 8308 (extensions), 8709 and 8731
+(Ed25519, Curve25519).  Also ML-KEM key exchange, which is made to stand up
+to quantum computers, ChaCha20-Poly1305, AES-GCM and the "strict key
+exchange" answer to the Terrapin attack.  Public keys can be pasted in
+OpenSSH or RFC 4716 form.  SFTP is version 3
+(draft-ietf-secsh-filexfer-02), the version WinSCP and OpenSSH use.
+Left out on purpose: tunnels and port forwarding, X11, agent forwarding,
+running commands, compression, host-based sign-in, SSH version 1.
+
+TESTING
+Tested on a real MBBS v10 (R34) running under Wine on Linux, with OpenSSH,
+PuTTY (plink, psftp), Dropbear, WinSCP 6.7.2, lftp and DialComm.
+Not yet run on a real Windows PC.
+
+CREDITS
+By Marc (Dialsoft) and Claude (Anthropic AI).  Encryption by the libssh
+and OpenSSL projects.
