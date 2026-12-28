@@ -1,4 +1,4 @@
-DIALSSH  SSH Server for The Major BBS v10              Install Guide  v0.9.2
+DIALSSH  SSH Server for The Major BBS v10              Install Guide  v0.9.3
 ==========================================================================
 
 Encrypted connections for your BBS.  Callers use any SSH program, and
@@ -13,7 +13,7 @@ WHAT YOU NEED
 
 OPTION A: INSTALLER (easiest)
 1. Shut the BBS down completely.
-2. Double-click DIALSSH-v0.9.2-Setup.exe.
+2. Double-click DIALSSH-v0.9.3-Setup.exe.
    Windows may say "Windows protected your PC" because the file is new
    and unsigned: click "More info", then "Run anyway".
 3. Check the folder (C:\BBSV10) and click Install.
@@ -23,7 +23,7 @@ OPTION B: ZIP
 1. Shut the BBS down completely.
 2. Upgrading?  Copy C:\BBSV10\DIALSSH.MSG to C:\BBSV10\DIALSSH\OLD.MSG and
    delete C:\BBSV10\DIALSSH.MCV.
-3. Unzip DIALSSH-v0.9.2.zip into C:\BBSV10, keeping the folders.
+3. Unzip DIALSSH-v0.9.3.zip into C:\BBSV10, keeping the folders.
 4. Upgrading and want to keep your CNF edits?  In C:\BBSV10 run:
      DIALSSH\DIALMRG DIALSSH\OLD.MSG DIALSSH.MSG DIALSSH.MSG
 5. Start the BBS.
