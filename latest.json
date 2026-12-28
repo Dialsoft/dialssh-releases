@@ -1,14 +1,14 @@
 {
   "name": "DIALSSH",
   "description": "Encrypted connections for The Major BBS v10: SSH terminals and SFTP file transfers",
-  "version": "0.9.1",
-  "tag": "DIALSSH-v0.9.1",
-  "published": "2026-12-26",
-  "setup": "https://github.com/Dialsoft/dialssh-releases/releases/download/DIALSSH-v0.9.1/DIALSSH-v0.9.1-Setup.exe",
-  "setup_size": 1841092,
-  "zip": "https://github.com/Dialsoft/dialssh-releases/releases/download/DIALSSH-v0.9.1/DIALSSH-v0.9.1.zip",
-  "zip_size": 1956884,
-  "release": "https://github.com/Dialsoft/dialssh-releases/releases/tag/DIALSSH-v0.9.1",
+  "version": "0.9.2",
+  "tag": "DIALSSH-v0.9.2",
+  "published": "2026-12-28",
+  "setup": "https://github.com/Dialsoft/dialssh-releases/releases/download/DIALSSH-v0.9.2/DIALSSH-v0.9.2-Setup.exe",
+  "setup_size": 1841755,
+  "zip": "https://github.com/Dialsoft/dialssh-releases/releases/download/DIALSSH-v0.9.2/DIALSSH-v0.9.2.zip",
+  "zip_size": 1957401,
+  "release": "https://github.com/Dialsoft/dialssh-releases/releases/tag/DIALSSH-v0.9.2",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialssh-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialssh-releases/main/INSTALL.TXT"
 }
